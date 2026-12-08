@@ -8,9 +8,6 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** Heure à laquelle sonne un rappel « toute la journée ». */
-val ALL_DAY_TIME: LocalTime = LocalTime.of(8, 0)
-
 enum class Repeat(val label: String) {
     NONE("Jamais"),
     DAILY("Tous les jours"),
@@ -32,7 +29,7 @@ data class Reminder(
 ) {
     val allDay: Boolean get() = time == null
 
-    fun triggerAt(): LocalDateTime = LocalDateTime.of(date, time ?: ALL_DAY_TIME)
+    fun triggerAt(): LocalDateTime = LocalDateTime.of(date, time ?: Settings.value.allDayTime)
 
     fun isOverdue(): Boolean =
         if (time == null) date.isBefore(LocalDate.now())

@@ -2,7 +2,7 @@ package fr.tidamz.rappels
 
 import android.content.Context
 import androidx.glance.appwidget.updateAll
-import fr.tidamz.rappels.widget.RappelsWidget
+import fr.tidamz.rappels.widget.AllWidgets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -26,6 +26,7 @@ object Store {
     fun init(context: Context) {
         if (file != null) return
         app = context.applicationContext
+        Settings.init(app)
         val f = File(app.filesDir, "rappels.json")
         file = f
         _items.value = runCatching { Reminder.listFromJson(f.readText()) }.getOrDefault(emptyList())
@@ -51,6 +52,6 @@ object Store {
     }
 
     fun refreshWidget(): Job = scope.launch {
-        runCatching { RappelsWidget().updateAll(app) }
+        AllWidgets.forEach { w -> runCatching { w.updateAll(app) } }
     }
 }

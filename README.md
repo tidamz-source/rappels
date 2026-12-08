@@ -4,8 +4,9 @@ Appli Android de rappels, simple et dépouillée, inspirée de Rappels sur iPhon
 
 - Un rappel = un titre, une note facultative, une date (toute la journée ou à une heure précise), une récurrence facultative.
 - À l'heure du rappel : notification sonore avec **Fait**, **10 min**, **1 h** (ou **Demain** pour un rappel « toute la journée »).
-- Les rappels « toute la journée » sonnent à 8 h et restent affichés jusqu'à ce qu'on les coche.
-- Widget d'écran d'accueil : prochains rappels, cochables, bouton +.
+- Les rappels « toute la journée » sonnent à l'heure choisie (8 h par défaut) et restent affichés jusqu'à ce qu'on les coche.
+- Réglages : sonnerie, motif de vibration, heure des rappels « toute la journée », contenu masqué sur l'écran verrouillé.
+- 5 widgets : Liste, Aujourd'hui, Prochain, Compteur, Nouveau (bouton +).
 
 ## Installer
 

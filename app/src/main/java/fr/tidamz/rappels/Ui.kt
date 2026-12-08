@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -137,17 +138,23 @@ fun MainScreen(openId: MutableState<Long?>, openNew: MutableState<Boolean>) {
     val scope = rememberCoroutineScope()
     var editing by remember { mutableStateOf<Reminder?>(null) }
     var isNew by remember { mutableStateOf(false) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(openId.value) {
         val id = openId.value ?: return@LaunchedEffect
-        Store.get(id)?.let { editing = it; isNew = false }
+        Store.get(id)?.let { editing = it; isNew = false; showSettings = false }
         openId.value = null
     }
     LaunchedEffect(openNew.value) {
         if (openNew.value) {
-            editing = Reminder.blank(); isNew = true
+            editing = Reminder.blank(); isNew = true; showSettings = false
             openNew.value = false
         }
+    }
+
+    if (showSettings) {
+        SettingsScreen(onBack = { showSettings = false })
+        return
     }
 
     val active = all.filter { !it.done }.sortedBy { it.triggerAt() }
@@ -179,9 +186,14 @@ fun MainScreen(openId: MutableState<Long?>, openNew: MutableState<Boolean>) {
         LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = pad) {
             item { Column {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    TextButton(onClick = { showSettings = true }) {
+                        Icon(Icons.Filled.Settings, contentDescription = null, tint = Orange, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Réglages", color = Orange, fontSize = 15.sp)
+                    }
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = { showDone = !showDone }) {
                         Text(
@@ -493,7 +505,7 @@ fun EditorSheet(initial: Reminder, isNew: Boolean, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun Card(p: Palette, content: @Composable ColumnScope.() -> Unit) {
+internal fun Card(p: Palette, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(p.card),
         content = content
@@ -501,12 +513,12 @@ private fun Card(p: Palette, content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun Separator(p: Palette, start: androidx.compose.ui.unit.Dp) {
+internal fun Separator(p: Palette, start: androidx.compose.ui.unit.Dp) {
     HorizontalDivider(modifier = Modifier.padding(start = start), thickness = 0.5.dp, color = p.separator)
 }
 
 @Composable
-private fun SheetField(
+internal fun SheetField(
     value: String,
     onChange: (String) -> Unit,
     placeholder: String,
@@ -533,7 +545,7 @@ private fun SheetField(
 }
 
 @Composable
-private fun SettingRow(
+internal fun SettingRow(
     icon: ImageVector,
     iconBg: Color,
     label: String,
@@ -560,7 +572,7 @@ private fun SettingRow(
 }
 
 @Composable
-private fun SnoozeChip(p: Palette, label: String, modifier: Modifier, enabled: Boolean, onClick: () -> Unit) {
+internal fun SnoozeChip(p: Palette, label: String, modifier: Modifier, enabled: Boolean, onClick: () -> Unit) {
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))

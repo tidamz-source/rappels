@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="250dp" android:height="150dp"
+    android:viewportWidth="250" android:viewportHeight="150">
+    <path android:fillColor="#FFFFFF" android:pathData="M16,0 H234 A16,16 0 0 1 250,16 V134 A16,16 0 0 1 234,150 H16 A16,16 0 0 1 0,134 V16 A16,16 0 0 1 16,0 Z" />
+    <path android:fillColor="#FF9500" android:pathData="M17,14 H106 A3,3 0 0 1 109,17 V23 A3,3 0 0 1 106,26 H17 A3,3 0 0 1 14,23 V17 A3,3 0 0 1 17,14 Z" />
+    <path android:fillColor="#FF9500" android:pathData="M213,20 A11,11 0 1 1 235,20 A11,11 0 1 1 213,20 Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M224,15 V25 M219,20 H229" />
+    <path android:strokeColor="#A0A0A6" android:strokeWidth="1.6" android:pathData="M16,54 A8,8 0 1 1 32,54 A8,8 0 1 1 16,54 Z" />
+    <path android:fillColor="#3A3A3C" android:pathData="M43,48 H157 A3,3 0 0 1 160,51 V54 A3,3 0 0 1 157,57 H43 A3,3 0 0 1 40,54 V51 A3,3 0 0 1 43,48 Z" />
+    <path android:fillColor="#FF3B30" android:pathData="M43,62 H97 A3,3 0 0 1 100,65 V66 A3,3 0 0 1 97,69 H43 A3,3 0 0 1 40,66 V65 A3,3 0 0 1 43,62 Z" />
+    <path android:strokeColor="#A0A0A6" android:strokeWidth="1.6" android:pathData="M16,86 A8,8 0 1 1 32,86 A8,8 0 1 1 16,86 Z" />
+    <path android:fillColor="#3A3A3C" android:pathData="M43,80 H127 A3,3 0 0 1 130,83 V86 A3,3 0 0 1 127,89 H43 A3,3 0 0 1 40,86 V83 A3,3 0 0 1 43,80 Z" />
+    <path android:fillColor="#B0B0B5" android:pathData="M43,94 H107 A3,3 0 0 1 110,97 V98 A3,3 0 0 1 107,101 H43 A3,3 0 0 1 40,98 V97 A3,3 0 0 1 43,94 Z" />
+    <path android:strokeColor="#A0A0A6" android:strokeWidth="1.6" android:pathData="M16,118 A8,8 0 1 1 32,118 A8,8 0 1 1 16,118 Z" />
+    <path android:fillColor="#3A3A3C" android:pathData="M43,112 H177 A3,3 0 0 1 180,115 V118 A3,3 0 0 1 177,121 H43 A3,3 0 0 1 40,118 V115 A3,3 0 0 1 43,112 Z" />
+    <path android:fillColor="#B0B0B5" android:pathData="M43,126 H87 A3,3 0 0 1 90,129 V130 A3,3 0 0 1 87,133 H43 A3,3 0 0 1 40,130 V129 A3,3 0 0 1 43,126 Z" />
+</vector>

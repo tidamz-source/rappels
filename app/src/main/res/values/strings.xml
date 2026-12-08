@@ -1,4 +1,13 @@
 <resources>
     <string name="app_name">Rappels</string>
-    <string name="widget_description">Tes prochains rappels, à cocher</string>
+    <string name="widget_list">Rappels · Liste</string>
+    <string name="widget_list_desc">Tous tes prochains rappels, à cocher</string>
+    <string name="widget_today">Rappels · Aujourd\'hui</string>
+    <string name="widget_today_desc">Les rappels du jour et ceux en retard</string>
+    <string name="widget_next">Rappels · Prochain</string>
+    <string name="widget_next_desc">Le prochain rappel, à cocher</string>
+    <string name="widget_count">Rappels · Compteur</string>
+    <string name="widget_count_desc">Le nombre de rappels du jour</string>
+    <string name="widget_add">Rappels · Nouveau</string>
+    <string name="widget_add_desc">Un bouton pour créer un rappel</string>
 </resources>

@@ -10,7 +10,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioAttributes
-import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -24,23 +23,27 @@ const val ACT_TOMORROW = "fr.tidamz.rappels.TOMORROW"
 private const val ORANGE = 0xFFFF9500.toInt()
 
 object Notifs {
-    private const val CHANNEL = "rappels_sonore"
 
+    /** Crée le canal correspondant aux réglages actuels et supprime les anciens. */
     fun createChannel(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java)
-        val sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-        val ch = NotificationChannel(CHANNEL, "Rappels", NotificationManager.IMPORTANCE_HIGH).apply {
-            description = "Notification sonore à l'heure du rappel"
+        val s = Settings.value
+        val id = s.channelId()
+        nm.notificationChannels
+            .filter { it.id.startsWith("rappels") && it.id != id }
+            .forEach { nm.deleteNotificationChannel(it.id) }
+
+        val ch = NotificationChannel(id, "Rappels", NotificationManager.IMPORTANCE_HIGH).apply {
+            description = "Notification à l'heure du rappel"
             setSound(
-                sound,
+                s.soundUri(),
                 AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_ALARM)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build()
             )
             enableVibration(true)
-            vibrationPattern = longArrayOf(0, 600, 250, 600, 250, 900)
+            vibrationPattern = s.vibration.pattern
             enableLights(true)
             lightColor = ORANGE
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
@@ -75,7 +78,7 @@ object Notifs {
             ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val b = NotificationCompat.Builder(ctx, CHANNEL)
+        val b = NotificationCompat.Builder(ctx, Settings.value.channelId())
             .setSmallIcon(R.drawable.ic_notif)
             .setColor(ORANGE)
             .setContentTitle(r.title)
@@ -83,7 +86,18 @@ object Notifs {
             .setStyle(NotificationCompat.BigTextStyle().bigText(r.note.ifBlank { r.whenLabel() }))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setVisibility(
+                if (Settings.value.hideOnLock) NotificationCompat.VISIBILITY_PRIVATE
+                else NotificationCompat.VISIBILITY_PUBLIC
+            )
+            .setPublicVersion(
+                NotificationCompat.Builder(ctx, Settings.value.channelId())
+                    .setSmallIcon(R.drawable.ic_notif)
+                    .setColor(ORANGE)
+                    .setContentTitle("Rappel")
+                    .setContentText("Déverrouille pour voir le détail")
+                    .build()
+            )
             .setContentIntent(openPi)
             .setSilent(silent)
             .setOnlyAlertOnce(silent)
