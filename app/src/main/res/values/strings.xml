@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Rappels</string>
+    <string name="widget_description">Tes prochains rappels, à cocher</string>
+</resources>
